@@ -101,7 +101,7 @@ input[type=date]{appearance:none;-webkit-appearance:none}
 /* wallets as tiles with a picture */
 .pic{display:none}
 [data-design=flamingo] :is(#wal-s,#wal-m){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 8px}[data-design=flamingo] :is(#wal-s,#wal-m)>:not(.row){grid-column:1/-1;margin:0!important}
-[data-design=flamingo] .row.tile{container-type:inline-size;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow:hidden;min-height:184px;padding:16px 14px 92px;border:0;border-radius:20px;background:light-dark(#fff,#35353c)}[data-design=flamingo] .tile:last-of-type:nth-child(odd){grid-column:1/-1}
+[data-design=flamingo] .row.tile{container-type:inline-size;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow:hidden;min-height:184px;padding:16px 14px 92px;border:0;border-radius:20px;background:light-dark(#fff,#35353c)}[data-design=flamingo] .tile:last-of-type:nth-child(odd){grid-column:1/-1}.hidw summary{gap:10px}.hidw summary span:first-child{margin-right:auto}.hidw>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.hidw>div>.tile:last-child:nth-child(odd){grid-column:1/-1}
 [data-design=flamingo] .tile::after,[data-design=flamingo] .tile :is(.ic,.t small){display:none}[data-design=flamingo] .tile .t{flex:none}[data-design=flamingo] .tile .t b{font-size:17px;font-weight:500;line-height:1.2}
 [data-design=flamingo] .tile .m{display:block;text-align:left;margin-top:4px}[data-design=flamingo] .tile .m b{font-size:clamp(13px,calc(160cqi/var(--len)),26px);line-height:1.2;letter-spacing:-.03em}[data-design=flamingo] .tile .m small{font-size:14px}
 [data-design=flamingo] .tile .pic{display:block;position:absolute;right:4px;bottom:0;width:134px;height:98px;overflow:hidden}.pic img{display:block;width:100%}
@@ -139,6 +139,8 @@ input[type=date]{appearance:none;-webkit-appearance:none}
 [data-design=flamingo] .addm{margin:12px 0 14px;background:light-dark(#fff,#131316)}@media(min-width:640px){[data-design=flamingo] .addm{margin:16px 0 0}}
 .hero{color-scheme:light;color:var(--ink)}.hc{margin:12px 0 4px}@media(max-width:639px){.hc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:9px -20px 1px;padding:3px 20px}.hc label{flex:none}}
 @media(min-width:900px) and (max-width:1270px){:lang(ru) header h1{font-size:15px}}.nowsum{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px}.nowsum{min-height:64px}.nowsum label{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.nowsum label span{flex:none;margin:0;font:inherit;color:inherit}.nowsum input{flex:1;min-width:0;width:100%;height:48px;min-height:0;padding:0 12px;font-size:18px;font-weight:700;text-align:right}@media(max-width:440px){.nowsum:has(input){padding-left:6px}.nowsum label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nowsum input{text-align:left}}.nowsum button{flex:none;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;background:light-dark(#fff,#4a4a52)}.nowsum #fpen{display:block;flex:1;width:auto;min-width:0;height:auto;min-height:52px;margin:0 0 0 -10px;padding:4px 10px;background:none;text-align:left;font:inherit;color:inherit}.tap{padding-bottom:3px;border-bottom:2px dashed color-mix(in srgb,currentColor 45%,transparent)}
+#login{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(255,255,255,.94);text-align:center}
+#login[hidden]{display:none}#login p{margin:0 0 16px;font-size:18px}#login button{min-width:240px}
 </style>
 </head>
 <body>
@@ -174,12 +176,13 @@ input[type=date]{appearance:none;-webkit-appearance:none}
   <section><div class="head"><h2>Sent to my bank account</h2></div><div class="rows" id="bank"></div></section>
   <section><div class="head"><h2>My history</h2></div><input id="find-m" type="search" placeholder="Search notes, categories, wallets" aria-label="Search my history"><div class="chips hc" id="hc-m"></div><div class="rows" id="his-m"></div></section>
  </div></section>
-<div id="shareb"><claude-share></claude-share></div>
+<div id="login" hidden><div><p id="logint">Sign in to see your data</p><button type="button" class="go main" id="loginb">Sign in with Google</button></div></div>
 </main>
 <input type="file" id="picf" accept="image/*" hidden>
 <dialog id="opd" aria-label="Add money operation"><form id="opf" novalidate>
  <div class="seg" id="okind"><label><input type="radio" name="k" value="out"><span>Spent</span></label><label><input type="radio" name="k" value="in"><span>Received</span></label><label><input type="radio" name="k" value="move"><span>Exchange or move</span></label></div>
  <div><span class="lab" id="oal">How much</span><div class="amt"><input id="oa" inputmode="decimal" autocomplete="off" aria-labelledby="oal"><button type="button" id="ocur"></button></div><div class="keys bigs"><button type="button" data-key="1e3" data-for="oa" data-cur="r">Thousand</button><button type="button" data-key="1e4" data-for="oa">Ten thousand</button><button type="button" data-key="1e5" data-for="oa">Hundred thousand</button><button type="button" data-key="1e6" data-for="oa" data-cur="d">Million</button><button type="button" data-key="000" data-for="oa" aria-label="Add three zeros at the end">000</button></div><p id="oh" class="dim" aria-live="polite" style="margin-top:6px"></p></div>
+ <label id="onrow"><span>Note</span><input id="on" autocomplete="off" maxlength="120"></label>
  <div id="againbox"><span class="lab">Same as before</span><div class="now2 side" id="again"></div></div>
  <div id="ofor"><span class="lab">For what</span><div class="chips"><div id="ocat" style="display:contents"></div><button type="button" id="orough">I don’t remember</button></div></div>
  <div id="ogive"><span class="lab">Share this money between your plans</span><div class="chips"><label><input type="radio" name="gv" value="auto"><span>Automatically</span></label><label><input type="radio" name="gv" value="me"><span>Myself</span></label><label><input type="radio" name="gv" value="no"><span>Not now</span></label></div><p class="small dim" id="ogw" style="margin-top:6px"></p></div>
@@ -187,7 +190,7 @@ input[type=date]{appearance:none;-webkit-appearance:none}
  <label id="owrow"><span id="owl">From</span><select id="ow"></select></label><p id="oleft" class="small dim"></p>
  <label class="chk" id="opastw"><input type="checkbox" id="opast"><span>I paid this earlier. Do not take it from my wallets</span></label>
  <div id="omv"><label><span>To</span><select id="ow2"></select></label><span class="lab" style="margin-top:14px" id="oa2l">You got</span><div class="amt"><input id="oa2" inputmode="decimal" autocomplete="off" aria-labelledby="oa2l"><b id="ocur2"></b></div><p id="oh2" class="dim" style="margin-top:6px"></p><label class="chk" id="ousew"><input type="checkbox" id="ouse" checked><span>Use this as our rate from now</span></label></div>
- <div class="two" id="odn"><label><span>Date</span><input id="od" type="date"></label><label><span>Note</span><input id="on" autocomplete="off" maxlength="120"></label></div>
+ <div id="odn"><label><span>Date</span><input id="od" type="date"></label></div>
  <p id="oerr" role="alert" hidden><b></b></p><p id="odone" role="status" hidden></p>
  <div class="foot"><button type="button" data-close>Cancel</button><button type="button" id="odel">Delete</button><button class="go" id="osave">Save</button></div>
  <button type="button" class="quiet" id="odelg">Delete all parts of this estimate</button>
@@ -204,6 +207,10 @@ input[type=date]{appearance:none;-webkit-appearance:none}
  <div class="foot"><button type="button" data-close>Cancel</button><button class="go" id="rosave">Save</button></div></form></dialog>
 <dialog id="itd" aria-labelledby="ith"><form id="itf" novalidate><h2 id="ith"></h2><div id="itb" style="display:grid;gap:14px"></div><p id="iterr" role="alert" hidden><b></b></p><div class="foot"><button type="button" data-close id="itcl">Cancel</button><button type="button" id="itdel">Delete</button><button class="go" id="itsave">Save</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),el=id=>document.getElementById(id);
@@ -320,6 +327,11 @@ Connection lost. => Связь пропала.
 Open the page again. => Откройте страницу ещё раз.
 Open this page in Claude => Откройте эту страницу в Claude
 Sign in to Claude to see your data => Войдите в Claude, чтобы увидеть свои данные
+Sign in to see your data => Войдите, чтобы увидеть свои данные
+Sign in with Google => Войти через Google
+Sign in did not work. Try again. => Не получилось войти. Попробуйте ещё раз.
+This Google account has no access. => У этого аккаунта Google нет доступа.
+Setup is not finished. => Настройка не закончена.
 You cannot change this data. => Эти данные нельзя изменить.
 The storage is full. => Место для данных закончилось.
 Not saved. => Не сохранено.
@@ -625,6 +637,8 @@ Now the app shows {}. => Сейчас приложение показывает 
 Count your money and write how much is really there. => Посчитайте деньги и напишите, сколько там на самом деле.
 How much is there now => Сколько там сейчас
 This is a bank account => Это счёт в банке
+Hide this wallet => Скрыть этот кошелёк
+Hidden wallets => Скрытые кошельки
 Write a name. => Напишите название.
 Write the amount with numbers. => Напишите сумму цифрами.
 Paid this month => Оплачено в этом месяце
@@ -958,7 +972,8 @@ const PIC={'bank': 'data:image/webp;base64,UklGRp4+AABXRUJQVlA4WAoAAAAQAAAAUwEAL
 const pic=k=>`<span class="pic" aria-hidden="true"><img src="${PIC[k]}" alt=""${k==='cash'?' style="margin-top:20px"':''}></span>`;
 const negNote=w=>`<div class="note" style="margin-top:14px"><p><b>${esc(w.name)}</b> is ${money(bal(w),w.cur)}. The app does not know how much money you really have there.</p><div class="acts"><button class="go" data-a="wallet" data-fix="1" data-id="${esc(w.id)}">Write the real amount</button></div></div>`;
 function wallets(sp){const l=live(sp,'wallet');
- el('wal-'+sp).innerHTML=l.map(w=>`<button class="row tile" style="--len:${Math.max(6,dd(bal(w),w.cur).length)}" data-a="wallet" data-id="${esc(w.id)}">${ic(w.bank&&w.cur!=='r'?'home':'card',w.cur==='r'?220:0)}<span class="t"><b>${esc(w.name)}</b><small>In rubles</small></span>${pair(bal(w),w.cur)}${pic(w.cur==='r'?'card':w.bank?'bank':'cash')}</button>`).join('')||'<p class="note">Add a wallet for each place you keep money: a card, cash, a bank account.</p>';
+ const tile=w=>`<button class="row tile" style="--len:${Math.max(6,dd(bal(w),w.cur).length)}" data-a="wallet" data-id="${esc(w.id)}">${ic(w.bank&&w.cur!=='r'?'home':'card',w.cur==='r'?220:0)}<span class="t"><b>${esc(w.name)}</b><small>In rubles</small></span>${pair(bal(w),w.cur)}${pic(w.cur==='r'?'card':w.bank?'bank':'cash')}</button>`,hid=l.filter(w=>w.hid),open=el('wal-'+sp).querySelector('.hidw')?.open;
+ el('wal-'+sp).innerHTML=(l.filter(w=>!w.hid).map(tile).join('')+(hid.length?`<details class="hidw"${open?' open':''}><summary><span>Hidden wallets</span><span class="dim">${hid.length}</span></summary><div>${hid.map(tile).join('')}</div></details>`:''))||'<p class="note">Add a wallet for each place you keep money: a card, cash, a bank account.</p>';
  if(l.length&&l.every(w=>!w.start)&&!ops(sp).length)el('wal-'+sp).insertAdjacentHTML('beforeend','<p class="note" style="margin-top:12px">Start here: tap a wallet and write how much is in it now.</p>');
  if(sp==='m'){const w=l.find(w=>bal(w)<-.5);if(w)el('wal-m').insertAdjacentHTML('beforeend',negNote(w))}
  el('hero-'+sp).innerHTML=`<div style="--len:${Math.max(9,money(totalD(sp),'d').length)}"><span>${sp==='s'?'All our money':'All my money'}</span><b>${money(totalD(sp),'d')}</b></div><div><span>The same in rubles</span><b>${money(total(sp),'r')}</b></div><button type="button" class="addm" data-a="in">+ Add money</button>`}
@@ -1101,7 +1116,9 @@ document.addEventListener('input',e=>{if(e.target.inputMode==='decimal')group3(e
 {let fresh=null;document.addEventListener('pointerdown',e=>{const i=e.target;fresh=i.inputMode==='decimal'&&document.activeElement!==i?i:null},true);
  document.addEventListener('click',e=>{const i=fresh;fresh=null;if(i&&e.target===i&&i.selectionStart===i.selectionEnd)i.setSelectionRange(99,99)},true)}
 for(const[a,b,c] of [['cr','cd','r'],['cd','cr','d']])el(a).addEventListener('input',()=>{const n=parse(el(a).value);fill(el(b),n>0?conv(n,c,other(c)):0,other(c))});
-document.addEventListener('click',e=>{const z=e.target.dataset?.key;if(z){const i=el(e.target.dataset.for);if(/^1e\d$/.test(z)){const n=parse(i.value)||0,u=Number(z);fill(i,n>0&&n<1000?n*u:Math.max(0,n)+u,'d')}else if(z==='clear')i.value='';else if(z==='000'?/\d$/.test(i.value):/[\dkкmм]$/i.test(i.value))i.value+=z;i.focus();i.setSelectionRange(99,99);i.dispatchEvent(new Event('input',{bubbles:true}))}if(e.target.matches?.('[data-close]'))e.target.closest('dialog').close()});
+document.addEventListener('click',e=>{const z=e.target.dataset?.key;if(z){const i=el(e.target.dataset.for);if(/^1e\d$/.test(z)){const n=parse(i.value)||0,u=Number(z);let v=n;
+  /* ten / hundred thousand: add zeros until the number reaches that size (674 -> 674 000, 43 -> 43 000) */
+  if(n>0&&n<u&&(u===1e4||u===1e5)){while(v<u)v*=10;v=Math.round(v*100)/100}else v=n>0&&n<1000?n*u:Math.max(0,n)+u;fill(i,v,'d')}else if(z==='clear')i.value='';else if(z==='000'?/\d$/.test(i.value):/[\dkкmм]$/i.test(i.value))i.value+=z;i.focus();i.setSelectionRange(99,99);i.dispatchEvent(new Event('input',{bubbles:true}))}if(e.target.matches?.('[data-close]'))e.target.closest('dialog').close()});
 
 /* operation form */
 let cur=null,touched=false,pre=null,ec='d',ecSet=false,wSet=false;
@@ -1242,8 +1259,8 @@ const act={
   el('csv').onclick=async()=>{const q=s=>'"'+String(s??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"',seen=new Set();const rows=['s','m'].flatMap(sp=>ops(sp).filter(o=>!seen.has(o.id)&&seen.add(o.id)).map(o=>{const x=findOp(o.id);return[o.d,tr(o.k==='out'?'spent':o.k==='in'?'received':'move'),...label(x,sp).map(tr).map(q),Math.round(o.a*100)/100,o.cur==='r'?'RUB':'VND',o.k==='move'?Math.round(o.a2*100)/100:'',o.k==='move'?(o.cur2==='r'?'RUB':'VND'):'',Math.round(o.r*100)/100].join(',')}));
    try{await navigator.clipboard.writeText([tr('date,type,what,details,amount,currency,received,received currency,rate'),...rows].join('\n'));el('csv').textContent='Copied. Paste it into a table.'}catch{el('csv').textContent='Copying is not possible here.'}}},
  wallet(t){const x=t.dataset.id&&item(t.dataset.id),sp=x?x.sp:t.dataset.sp;if(!ready(sp))return;if(x&&stays(x))return addTo(x,!!t.dataset.fix);
-  form(x?'Change wallet':'New wallet',fText('fn','Name',x?.name,'Card, cash, bank')+(x&&bal(x)<-.5?`<p class="note">Now the app shows ${money(bal(x),x.cur)}. Count your money and write how much is really there.</p>`:'')+fMoney('fb','How much is there now',x?Math.max(0,bal(x)):0,x?.cur||'d',x?SY[x.cur]:'')+(x?.cur==='d'?BIGS:'')+(x?.cur==='r'?'':fChk('fk','This is a bank account',x?.bank)),()=>{const n=amount('fb'),c=x?x.cur:val('fbc');if(!val('fn'))return'Write a name.';if(isNaN(n))return'Write the amount with numbers.';
-   const touchedBal=!x||Math.abs(n-bal(x))>=.01&&val('fb')!==shown;return putItem(x,sp,'wallet',{name:val('fn'),bank:c==='r'||el('fk').checked,...(touchedBal?{start:n,...(x?{fix:Date.now()}:{})}:{}),...(x?{}:{cur:c})}).then(async ok=>{if(ok&&touchedBal&&sp==='s')await reshare();return ok})},x&&remove(x));
+  form(x?'Change wallet':'New wallet',fText('fn','Name',x?.name,'Card, cash, bank')+(x&&bal(x)<-.5?`<p class="note">Now the app shows ${money(bal(x),x.cur)}. Count your money and write how much is really there.</p>`:'')+fMoney('fb','How much is there now',x?Math.max(0,bal(x)):0,x?.cur||'d',x?SY[x.cur]:'')+(x?.cur==='d'?BIGS:'')+(x?.cur==='r'?'':fChk('fk','This is a bank account',x?.bank))+(x?fChk('fh','Hide this wallet',x.hid):''),()=>{const n=amount('fb'),c=x?x.cur:val('fbc');if(!val('fn'))return'Write a name.';if(isNaN(n))return'Write the amount with numbers.';
+   const touchedBal=!x||Math.abs(n-bal(x))>=.01&&val('fb')!==shown;return putItem(x,sp,'wallet',{name:val('fn'),bank:c==='r'||el('fk').checked,...(x?{hid:el('fh').checked}:{}),...(touchedBal?{start:n,...(x?{fix:Date.now()}:{})}:{}),...(x?{}:{cur:c})}).then(async ok=>{if(ok&&touchedBal&&sp==='s')await reshare();return ok})},x&&remove(x));
   const shown=val('fb');if(!x)el('fbc').onchange=()=>{el('fk').closest('label').hidden=val('fbc')==='r'}},
  give(){give()},
  plan(t){const x=catOf(t.dataset.id),l=lim(x),s=spent(x,thisMonth()),bill=isBill(x),k=envOn()?kept(x.id):0;if(!l)return act.cat(t);
@@ -1327,11 +1344,21 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
 
 function listen(sp,col){const x=S[sp];x.col=col;const timer=setTimeout(()=>{problem='No connection yet';state()},10000);
  col.limit(1000).onSnapshot(q=>{x.docs=new Map(q.docs.map(d=>[d.id,d.data()]));if(sp==='m'){const p=x.docs.get('prefs');if(p?.colors)setMode(p.colors);if(p?.lang)setLang(p.lang)}if(!q.metadata.fromCache){x.ok=true;clearTimeout(timer);problem=''}render();state();if(sp==='s')autoRate()},
- ()=>{clearTimeout(timer);x.ok=false;problem='Connection lost. Open the page again.';state()})}
-(async()=>{const c=window.claude;if(!c?.use){problem='Open this page in Claude';return state()}
- const db=await c.use('db');if(!db){problem='Sign in to Claude to see your data';return state()}
- listen('s',db.collection('shared'));c.use('downloads').then(d=>{dl=d},()=>{});
- const u=await c.use('user'),id=await u?.id();if(id)listen('m',db.collection('data/users/'+id))})();
+ e=>{clearTimeout(timer);x.ok=false;problem=e?.code==='permission-denied'?'This Google account has no access.':'Connection lost. Open the page again.';state()})}
+(async()=>{if(!window.firebase||!window.FB_CONFIG?.apiKey){problem='Setup is not finished.';return state()}
+ firebase.initializeApp(FB_CONFIG);const auth=firebase.auth(),fs=firebase.firestore(),FV=firebase.firestore.FieldValue,FP=firebase.firestore.FieldPath;
+ const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ const clean=o=>{const r={};for(const k in o){const v=o[k];if(v===null||v===undefined)continue;r[k]=plain(v)?clean(v):v}return r};
+ /* Claude's update merges nested objects and drops null; Firestore needs a path per changed value */
+ const flat=(o,pre=[],r=[])=>{for(const k in o){const v=o[k],p=[...pre,k];if(plain(v)){if(Object.keys(v).length)flat(v,p,r)}else r.push(new FP(...p),v===null||v===undefined?FV.delete():v)}return r};
+ const code=e=>{throw{code:{'permission-denied':'invalid_argument','resource-exhausted':'quota_exceeded'}[e?.code]||e?.code||'unavailable'}};
+ const wrap=col=>({doc:id=>{const r=col.doc(id);return{get:()=>r.get(),set:p=>r.set(clean(p)).catch(code),update:p=>{const a=flat(p);return a.length?r.update(...a).catch(code):Promise.resolve()}}},
+  limit:n=>({onSnapshot:(ok,no)=>col.limit(n).onSnapshot({includeMetadataChanges:true},ok,no)})});
+ dl={save:({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4e3);return Promise.resolve()}};
+ el('loginb').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{if(e?.code!=='auth/popup-closed-by-user'&&e?.code!=='auth/cancelled-popup-request')toast('Sign in did not work. Try again.')});
+ let on=false;
+ auth.onAuthStateChanged(u=>{el('login').hidden=!!u;if(!u){problem='Sign in to see your data';return state()}
+  if(on)return;on=true;problem='';state();listen('s',wrap(fs.collection('shared')));listen('m',wrap(fs.collection('data/users/'+u.uid)))})})();
 }
 </script>
 </body>
