@@ -8,7 +8,7 @@ const KEEP = ['https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js
 const save = (req, res) => { if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(C).then(c => c.put(req, copy)); } return res; };
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(C).then(c => Promise.allSettled([...FIRST.map(u => c.add(u)), ...KEEP.map(u => c.add(new Request(u, { mode: 'no-cors' })))])));
+  e.waitUntil(caches.open(C).then(c => Promise.allSettled([...FIRST.map(u => c.add(u)), ...KEEP.map(u => fetch(new Request(u, { mode: 'no-cors' })).then(r => c.put(u, r)))])));
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
