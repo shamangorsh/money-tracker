@@ -271,6 +271,8 @@ Most went to => Больше всего ушло сюда —
 Everyday spending, without monthly bills. => Повседневные траты, без ежемесячных счетов.
 Offline. Saved on this device. => Нет сети. Сохранено на этом устройстве.
 From time to time => Время от времени
+Deleted. {} is back in {}. => Удалено. {1} снова в кошельке «{2}».
+Deleted. Your wallets did not change: this was paid earlier. => Удалено. Кошельки не изменились: это было оплачено раньше.
 Add quickly => Быстро добавить
 No spending today 🎉 => Сегодня без трат 🎉
 🔥 {#} days in a row inside the daily limit => 🔥 {1|день|дня|дней} подряд в дневном лимите
@@ -1018,7 +1020,11 @@ async function saveBatch(list){const jobs={},put=(sp,d,id,v)=>{(jobs[sp+'|m-'+d.
  for(const{id,now,old}of list){if(old)for(const sp of ['s','m'])if(ops(sp).some(o=>o.id===id))put(sp,old.d,id,null);
   if(now){const clean={};for(const k in EMPTY)clean[k]=now[k]??EMPTY[k];if(!clean.by)clean.by=old?old.by||null:me.id||null;const p=parts(clean);for(const sp in p)put(sp,clean.d,id,p[sp])}}
  for(const key in jobs)if(!S[key[0]].ok)return ready(key[0]);
+ /* a wallet that was counted by hand does not look at older records (see counts). When such an old record is deleted or changed, the money must still move, so the wallet's own amount is corrected */
+ const adj={},eff=(o,w)=>(o.w===w.id?(o.k==='in'?o.a:-o.a):0)+(o.w2===w.id?o.a2:0);
+ for(const{now,old}of list)for(const[o,sg]of[[old,-1],[now,1]])if(o&&!o.past)for(const wid of new Set([o.w,o.w2])){const w=wid&&item(wid);if(w&&!w.gone&&!counts(o,w))adj[wid]=(adj[wid]||0)+sg*eff(o,w)}
  let ok=true;for(const key in jobs){const[sp,doc]=key.split('|');ok=await write(sp,doc,{ops:jobs[key]})&&ok}
+ if(ok)for(const wid in adj){const w=item(wid);if(w&&S[w.sp].ok&&Math.abs(adj[wid])>=.005)ok=await write(w.sp,wid,{start:Math.round(((w.start||0)+adj[wid])*100)/100})&&ok}
  return ok}
 
 /* drawing */
@@ -1300,7 +1306,7 @@ async function submitOp(more){if(busy)return;el('oerr').hidden=true;const k=K(),
  const pc=f[0]==='c'||!f?catOf(f.slice(2)||'other'):null,cmo=o.d.slice(0,7),ov=k==='out'&&pc&&(f||w.sp==='s')&&cmo===thisMonth()&&lim(pc)?spent(pc,cmo)-lim(pc):0;
  el('opd').close();if(gv==='me')return give('me');toast(ov>.5?`Saved. ${pc.name} is ${dd(ov,pc.cur)} over the plan.`:shared?'Saved and shared out. See “Money for your plans”.':gv==='auto'?'Saved, but not shared out yet.':'Saved',async()=>{if(shared)await setEnv(env0);await saveOp(id,old,o);if(newRate&&was.rate)await write('s','settings',was)})}
 el('opf').addEventListener('submit',e=>{e.preventDefault();submitOp(false)});el('omore').addEventListener('click',()=>submitOp(true));
-el('odel').addEventListener('click',async()=>{const{id,old}=cur;el('opd').close();if(await saveOp(id,null,old))toast('Deleted',()=>saveOp(id,old,null))});
+el('odel').addEventListener('click',async()=>{const{id,old}=cur;el('opd').close();const w=old&&!old.past&&old.k==='out'&&old.w&&item(old.w);if(await saveOp(id,null,old))toast(w?`Deleted. ${money(old.a,old.cur)} is back in ${w.name}.`:old?.past?'Deleted. Your wallets did not change: this was paid earlier.':'Deleted',()=>saveOp(id,old,null))});
 el('odelg').addEventListener('click',async()=>{const g=cur.old.g,seen=new Set(),l=ops('s').concat(ops('m')).filter(o=>o.g===g&&!seen.has(o.id)&&seen.add(o.id)).map(o=>({id:o.id,now:null,old:findOp(o.id)}));el('opd').close();if(await saveBatch(l))toast('Deleted',()=>saveBatch(l.map(x=>({id:x.id,now:x.old,old:null}))))});
 /* spending without details */
 let rc='d',fixed={},plan7=null;
