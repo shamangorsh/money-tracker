@@ -1142,7 +1142,7 @@ function streak(){const day=everyday().filter(c=>!c.rare&&lim(c));if(!day.length
 /* one small fact about this month; another one every week */
 function fact(){const t=today(),m0=t.slice(0,8)+'01',l=ops('s').filter(o=>o.k==='out'&&o.d>=m0&&o.d<=t&&!o.est),v=o=>conv(o.a,o.cur,'d',o.r),f=[],by={},days={};
  for(const o of l){days[o.d]=(days[o.d]||0)+v(o);const k=(o.n||'').trim().toLowerCase();if(k){const x=by[k]??={q:0,n:0,t:o.n.trim()};x.q++;x.n+=v(o)}}
- const fav=Object.values(by).filter(x=>x.q>=3).sort((a,b)=>b.q-a.q)[0],e=Object.entries(days).sort((a,b)=>b[1]-a[1]),free=asDate(t).getDate()-e.length,big=l.filter(o=>o.c&&!isBill(catOf(o.c)||{})).sort((a,b)=>v(b)-v(a))[0];
+ const fav=Object.values(by).filter(x=>x.q>=3).sort((a,b)=>b.q-a.q)[0],e=Object.entries(days).sort((a,b)=>b[1]-a[1]),free=asDate(t).getDate()-e.length,big=[...l].sort((a,b)=>v(b)-v(a))[0];
  if(fav)f.push(`“${esc(fav.t)}” is in your history ${fav.q} times this month. Together that is <b>${money(fav.n,'d')}</b>.`);
  if(e.length>2)f.push(`Your most expensive day this month was ${dayMon(e[0][0])}: <b>${money(e[0][1],'d')}</b>.`);
  if(free>1&&e.length)f.push(`Days without any spending this month: ${free}.`);
