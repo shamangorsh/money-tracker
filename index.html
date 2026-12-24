@@ -29,7 +29,7 @@ h1,h2,p{margin:0}h2{font-size:22px;font-weight:800;line-height:1.15}
 header{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line)}
 header h1{font-size:18px;font-weight:800}#set{width:44px;padding:0;display:grid;place-items:center;background:none}#set svg,.ic svg,.icons svg,.now2 svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#state{margin-left:auto;font-size:14px;color:var(--dim)}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-nav{order:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding-bottom:4px}
+nav{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding-bottom:4px}
 nav a{display:grid;justify-items:center;gap:2px;padding:8px 0 6px;font-size:13px;font-weight:600;color:var(--dim);text-decoration:none}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:var(--ink)}nav a[aria-current] svg{fill:var(--amber);stroke:#111}
@@ -161,7 +161,6 @@ input[type=date]{appearance:none;-webkit-appearance:none}
 <a href="#budget"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.300 6.300"/></svg>Budget</a>
 <a href="#shopping"><svg viewBox="0 0 24 24"><path d="M6.300 8h11.400a2 2 0 012 1.800l.900 8.700a2.300 2.300 0 01-2.300 2.500H5.700a2.300 2.300 0 01-2.300-2.500l.900-8.700a2 2 0 012-1.800z"/><path d="M8.500 11.500V7a3.500 3.500 0 017 0v4.500"/></svg>To buy</a>
 <a href="#debts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.200 17V7.200h2.600a2.700 2.700 0 010 5.400H8.600M8.600 15h4.600"/></svg>Debts</a>
-<a href="#mine"><svg viewBox="0 0 24 24"><path d="M3.500 9.500L12 4l8.500 5.500z"/><path d="M5.800 12.500v5M10 12.500v5M14 12.500v5M18.200 12.500v5M3.500 20.500h17"/></svg>My money</a>
 </nav>
 <main>
 <section id="p-home">
@@ -1467,7 +1466,7 @@ function ics(x,d){let mo=owed({...x,...d}).mo;if(!x.once&&dueDate(d.due,mo)<toda
 
 let tt;function toast(t,undo){const b=el('toast');b.hidden=false;b.firstElementChild.textContent=t;b.lastElementChild.hidden=!undo;b.lastElementChild.onclick=()=>{b.hidden=true;undo?.()};clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,6000)}
 function state(t){const x=t||problem||(S.s.ok?'Saved':'Connecting…');el('state').textContent=x;el('state').toggleAttribute('data-ok',x==='Saved');el('state').toggleAttribute('data-busy',x==='Saving…')}
-function go(){const h=location.hash.slice(1).split('/')[0],p=['home','budget','shopping','debts','mine'].includes(h)?h:'home';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+p;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('main').scrollTop=0}
+function go(){const h=location.hash.slice(1).split('/')[0],p=['home','budget','shopping','debts'].includes(h)?h:'home';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='p-'+p;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('main').scrollTop=0}
 /* the watcher: puts Russian texts in before the page is drawn; keeps the English ones to switch back */
 const was0=new WeakMap(),ATTR=['placeholder','aria-label','label'],skip=n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode?.nodeName);
 const ruAttr=(n,a)=>{const t=n.getAttribute(a),k=was0.get(n)||{};if(!t||k[a]?.[1]===t)return;const x=toRu(t);if(x!==t){k[a]=[t,x];was0.set(n,k);n.setAttribute(a,x)}};
